@@ -1,0 +1,13 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tu Tiên Giới 2D Pixel</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 20%,#2a2f5a,#070812 70%);color:#fff;font-family:system-ui;text-align:center;padding:24px}.card{max-width:560px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:32px}h1{font-size:42px;margin:0 0 8px}.yin{font-size:64px}button{background:#f5c542;border:0;border-radius:12px;padding:12px 20px;font-weight:700;cursor:pointer}input{display:block;width:100%;box-sizing:border-box;margin:10px 0;padding:12px;border-radius:10px;border:1px solid #555;background:#111;color:#fff}</style></head>
+<body><main class="card"><div class="yin">☯</div><h1>TU TIÊN GIỚI</h1><p>2D Pixel · Lv3100 · Tiên Giới Tông Môn Đại Lão</p><p id="status">Đang kiểm tra máy chủ...</p>
+<input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Mật khẩu">
+<button id="signup">Đăng ký</button> <button id="login">Đăng nhập</button><p id="msg"></p></main>
+<script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>const sb=supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
+sb.from('profiles').select('username,level').limit(1).then(({error})=>{document.getElementById('status').textContent=error?'Máy chủ: '+error.message:'Máy chủ online sẵn sàng ✓'});
+const v=id=>document.getElementById(id).value.trim();const m=t=>document.getElementById('msg').textContent=t;
+document.getElementById('signup').onclick=async()=>{const{error}=await sb.auth.signUp({email:v('email'),password:v('password')});m(error?error.message:'Đăng ký xong, kiểm tra email nếu được yêu cầu xác nhận')};
+document.getElementById('login').onclick=async()=>{const{data,error}=await sb.auth.signInWithPassword({email:v('email'),password:v('password')});m(error?error.message:'Đăng nhập thành công: '+data.user.email)};
+</script></body></html>
