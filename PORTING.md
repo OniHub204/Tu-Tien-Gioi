@@ -170,3 +170,84 @@ Cú pháp trong bảng admin 🛡️ → chọn acc → 🎁 Gift (có nút mẫ
   (xuống tới 55%) chứ không chỉ theo frameMs; Tiết kiệm render 65%; HUD cập
   nhật 3 lần/giây. Máy yếu nên chọn ⚙️ Cài đặt → Hiệu năng: **Tiết kiệm** +
   giới hạn 30 FPS.
+
+## Chat tổng + Thông báo toàn server (announcements)
+
+- **Khung CHAT TỔNG** luôn hiện góc trái dưới màn hình game (thu gọn/mở
+  được, badge tin mới khi thu gọn, không che hotbar): **Enter** mở ô nhập,
+  Enter nữa gửi; hiện tên + Lv/rank người gửi (👑 nếu admin), tin hệ thống
+  boss thế giới/đột phá/thông báo admin; poll `chat_messages` mỗi 5 giây;
+  lọc từ xấu thành `***` khi gửi và khi hiển thị; người bị chặn bị ẩn chat.
+- **Thông báo admin toàn server**: admin đăng trong bảng admin → insert vào
+  bảng `public.announcements`; mọi người chơi poll 15 giây thấy banner +
+  dòng hệ thống trong chat tổng. Bảng chưa tồn tại game không crash, báo rõ
+  cần chạy SQL dưới đây (thông báo tạm hiện trên máy admin).
+
+### SQL tạo bảng announcements (chạy 1 lần trong Supabase SQL Editor)
+
+```sql
+create table if not exists public.announcements (
+  id bigint generated always as identity primary key,
+  content text not null check (char_length(content) <= 500),
+  created_by text not null,
+  created_at timestamptz not null default now()
+);
+alter table public.announcements enable row level security;
+create policy "announcements read all" on public.announcements
+  for select using (true);
+create policy "announcements admin insert" on public.announcements
+  for insert with check (exists (
+    select 1 from public.profiles p
+    where p.id = auth.uid() and p.is_admin
+  ));
+grant select on public.announcements to anon, authenticated;
+grant insert on public.announcements to authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+```
+
+## Đóng gói bundle (tránh lỗi atob do cache)
+
+Sau `bun build.mjs` chạy `node pack.mjs`: bundle được gzip + base64, cắt
+thành các phần `assets/app.<version>.part<i>.txt` (version = hash nội dung,
+tên file đổi mỗi bản nên trình duyệt không trộn phần cũ/mới), `index.html`
+loader kiểm tra HTTP ok + độ dài từng phần + ký tự base64 + checksum
+SHA-256, lỗi thì tự thử lại 1 lần bỏ cache và báo rõ phần nào hỏng kèm nút
+tải lại. Đẩy các phần mới lên repo **trước**, `index.html` sau cùng.
+
+## Hộp thư tặng quà toàn server (mailbox)
+
+- Bảng `public.mailbox`: `id, sender_id, sender_name, recipient_id, recipient_name, title, content, gift jsonb, claimed boolean, created_at`.
+- Người chơi tặng quà (linh thạch/đan) trong 🎮 Hoạt động → Chat · Bạn → 🎁 Tặng quà qua thư: trừ đồ người gửi, insert thư; lỗi insert thì hoàn đồ, không mất quà.
+- Admin `/gift(tenacc) ...` cho acc khác gửi thư quà mọi thứ (linh thạch/VP/exp/đan/bộ trang bị/gamepass/thú cưỡi/pet Hắc Bạch Long/trứng/cấp/rank) — người nhận mở 📬 Hộp thư bấm Nhận quà mới áp vào save.
+- Tặng gamepass acc khác: trừ 1.000.000 VP người tặng, gửi thư gamepass, người nhận nhận thư là kích hoạt.
+- Chống nhận trùng: nhận quà update `claimed=true` với điều kiện `claimed=false` + đúng `recipient_id`; áp quà lỗi thì hoàn `claimed=false`.
+- Bảng chưa tồn tại/chưa grant: game không crash, hộp thư báo rõ cần chạy SQL dưới đây, gửi quà không trừ đồ.
+
+SQL tạo bảng (chạy trong Supabase → SQL Editor):
+
+```sql
+create table if not exists public.mailbox (
+  id bigint generated always as identity primary key,
+  sender_id uuid,
+  sender_name text,
+  recipient_id uuid not null,
+  recipient_name text,
+  title text,
+  content text,
+  gift jsonb,
+  claimed boolean not null default false,
+  created_at timestamptz not null default now()
+);
+alter table public.mailbox enable row level security;
+drop policy if exists "mailbox read own" on public.mailbox;
+create policy "mailbox read own" on public.mailbox
+  for select using (auth.uid() = recipient_id or auth.uid() = sender_id);
+drop policy if exists "mailbox send" on public.mailbox;
+create policy "mailbox send" on public.mailbox
+  for insert with check (auth.uid() = sender_id);
+drop policy if exists "mailbox claim own" on public.mailbox;
+create policy "mailbox claim own" on public.mailbox
+  for update using (auth.uid() = recipient_id) with check (auth.uid() = recipient_id);
+grant select, insert, update on public.mailbox to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+```
