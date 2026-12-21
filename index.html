@@ -7,20 +7,47 @@
     <link rel="icon" href="data:," />
     <title>Game Tu Tiên Giới 2D Pixel — Online</title>
     <meta name="description" content="Game nhập vai tu tiên 2D pixel: di chuyển, đánh yêu thú, tu luyện, đột phá tới Tiên Giới Tông Môn Đại Lão Lv3100. Chơi trên PC bằng WASD + chuột." />
-    <link rel="stylesheet" href="./assets/app.css" />
+    <link rel="stylesheet" href="./assets/app.css?v=4cdaf47a03fb" />
   </head>
   <body>
     <div id="root"></div>
     <noscript>Game cần JavaScript để chạy nhé đạo hữu.</noscript>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="./config.js"></script>
+    <script src="./config.js?v=4cdaf47a03fb"></script>
     <script>
-(async()=>{try{const parts=await Promise.all(Array.from({length:14},(_,i)=>fetch("./assets/app.part"+i+".txt").then(r=>r.text())));
-const bin=Uint8Array.from(atob(parts.join("")),c=>c.charCodeAt(0));
-const stream=new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"));
-const code=await new Response(stream).text();
-const s=document.createElement("script");s.textContent=code;document.body.appendChild(s);
-}catch(e){document.getElementById("root").innerHTML="<p style='color:#fff;font-family:system-ui;padding:24px'>Không tải được game: "+e.message+" — thử tải lại trang nhé đạo hữu.</p>";}})();
+(async()=>{const V="4cdaf47a03fb",LENS=[80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,26636],SHA="4cdaf47a03fb8a667a0d46d3780f3576adfa00cfa384e57dc5e34647ee580f3f";
+const fail=(m)=>{throw new Error(m)};
+async function getPart(i){
+  const url="./assets/app."+V+".part"+i+".txt?v="+V;
+  for(let attempt=0;attempt<2;attempt++){
+    try{
+      const r=await fetch(attempt?url+"&r="+Date.now():url,attempt?{cache:"no-store"}:{});
+      if(!r.ok)fail("phần "+i+" HTTP "+r.status);
+      const t=(await r.text()).replace(/\s+/g,"");
+      if(t.length!==LENS[i])fail("phần "+i+" dài "+t.length+" (cần "+LENS[i]+")");
+      if(!/^[A-Za-z0-9+/=]+$/.test(t))fail("phần "+i+" chứa ký tự lạ");
+      return t;
+    }catch(e){if(attempt===1)throw e;}
+  }
+}
+try{
+  const parts=await Promise.all(LENS.map((_,i)=>getPart(i)));
+  const joined=parts.join("");
+  if(joined.length%4!==0)fail("dữ liệu ghép không hợp lệ (cache cũ?)");
+  let bin;
+  try{bin=Uint8Array.from(atob(joined),c=>c.charCodeAt(0));}
+  catch(e){fail("giải mã base64 thất bại — có thể do cache cũ, hãy Ctrl+F5");}
+  if(window.crypto&&crypto.subtle){
+    const h=await crypto.subtle.digest("SHA-256",bin);
+    const hex=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("");
+    if(hex!==SHA)fail("checksum không khớp — dữ liệu tải về bị hỏng/cache cũ, hãy Ctrl+F5");
+  }
+  const stream=new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const code=await new Response(stream).text();
+  const s=document.createElement("script");s.textContent=code;document.body.appendChild(s);
+}catch(e){
+  document.getElementById("root").innerHTML="<p style='color:#fff;font-family:system-ui;padding:24px'>Không tải được game: "+e.message+"<br><br><button onclick='location.reload(true)' style='padding:10px 18px;border-radius:10px;border:0;background:#f5c542;font-weight:700;cursor:pointer'>Tải lại game</button> <span style='opacity:.7'>(hoặc nhấn Ctrl+F5)</span></p>";
+}})();
 </script>
   </body>
 </html>
