@@ -15,7 +15,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="./config.js"></script>
     <script>
-(async()=>{try{const parts=await Promise.all(Array.from({length:7},(_,i)=>fetch("./assets/app.part"+i+".txt").then(r=>r.text())));
+(async()=>{try{const parts=await Promise.all(Array.from({length:14},(_,i)=>fetch("./assets/app.part"+i+".txt").then(r=>r.text())));
 const bin=Uint8Array.from(atob(parts.join("")),c=>c.charCodeAt(0));
 const stream=new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"));
 const code=await new Response(stream).text();
