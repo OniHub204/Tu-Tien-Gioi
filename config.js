@@ -1,3 +1,6 @@
-// Cau hinh Supabase ban online - khoa publishable la khoa cong khai, an toan khi bat RLS
-window.SUPABASE_URL = "https://iylgkqbqwavfoggvbxcz.supabase.co";
-window.SUPABASE_PUBLISHABLE_KEY = "sb_publishable_AuWT3y-f1-0DFDOaJrP4lA_iv3Tk6IT";
+// Cấu hình Supabase cho bản online — chỉ khóa publishable (công khai, an toàn
+// khi RLS đã bật). TUYỆT ĐỐI không đặt secret key / database password ở đây.
+window.TU_TIEN_CONFIG = {
+  supabaseUrl: "https://iylgkqbqwavfoggvbxcz.supabase.co",
+  supabaseAnonKey: "sb_publishable_AuWT3y-f1-0DFDOaJrP4lA_iv3Tk6IT",
+};
