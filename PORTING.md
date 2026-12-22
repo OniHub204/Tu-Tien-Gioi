@@ -251,3 +251,223 @@ create policy "mailbox claim own" on public.mailbox
 grant select, insert, update on public.mailbox to authenticated;
 grant usage, select on all sequences in schema public to authenticated;
 ```
+
+## Đợt 7 (2026-12-22): Song Long · Né hoàn hảo · Boss giai đoạn 2 · NPC · Sự kiện · Chợ đen đêm · Cảnh giới phụ · Kiếm Phổ · Thử thách tuần · Xếp hạng tuần · Kho tông môn · Hồ sơ người chơi
+
+Chiến đấu:
+
+- **Chiêu 5 “Hắc Bạch Song Long”** (phím `5`, ô ☯️ trên hotbar 1 hàng, mở
+  Lv500): hai rồng đen trắng quấn xoắn nhau lao từ trời xuống mục tiêu gần
+  nhất, nổ diện rộng bán kính 240 (dame 6x công, giảm dần theo khoảng cách,
+  choáng quái 1,1s/boss 0,5s), hồi chiêu 18s, tốn `90 + cảnh giới x 18` linh
+  lực hiện trên ô. Cinematic ngắn ~1,25s, click/phím bỏ qua (vẫn nổ đủ dame),
+  tôn trọng tắt cinematic trong Cài đặt, chế độ Tiết kiệm rút còn 0,65s và
+  ít đoạn thân rồng hơn.
+- **Né hoàn hảo**: khinh công Space đúng lúc đòn sắp trúng — vòng đỏ đập đất
+  của boss còn ≤0,25s và đang đứng trong vòng, hoặc quái/boss cận chiến
+  `atkCd` còn ≤0,25s trong tầm cắn — thì chậm thời gian ~1 giây thật
+  (timeScale 0,35) + buff phản đòn x3 cho đòn kiếm kế tiếp (hết hạn 6s).
+  Banner chữ + ô Space hiện `x3!`/hồi chiêu nội 6s chống spam.
+- **Boss trấn map giai đoạn 2**: máu <30% kích hoạt 1 lần/lượt boss: banner,
+  aura/mắt đỏ, đập đất nhanh hơn (5,6s → 3,4s), vòng đỏ lớn hơn (132 → 178),
+  báo trước ngắn hơn (0,95s → 0,8s), thêm vòng đập kép quanh boss, dame đập
+  đất/cận chiến +25%, chạy nhanh hơn (74 → 96), gọi đệ (cap tổng quái 40).
+
+Thế giới:
+
+- **NPC đi lại trong trại an toàn**: 3–4 NPC/map có tên + vai trò, đi chậm
+  quanh trại, lại gần <175px hiện bong bóng thoại tu tiên 3,6s theo nhịp thưa
+  14–22s/NPC. Đêm một số NPC về góc trại nghỉ (💤), còn lại đổi thoại đêm.
+- **Sự kiện ngẫu nhiên** mỗi 4–7 phút khi đang chơi ngoài phó bản/tháp/xâm
+  lăng: mưa linh thạch (20 hạt, Tiết kiệm 10 hạt, chạm nhặt trong 45s), yêu
+  thú tinh anh vàng (máu/dame/thưởng cao, tên vàng, rơi ngọc), rương trời
+  (chạm mở trong 60s: linh thạch + đan + ngọc, 35% trứng). Thông báo trong
+  game + dòng hệ thống chat tổng: ghi lên `chat_messages` với tên
+  “📢 Hệ thống” qua `api.systemChat`; backend lỗi thì vẫn hiện log local.
+- **Ngày đêm + chợ đen đêm**: chu kỳ 8 phút hiện có. Ban đêm thương nhân
+  thường giảm giá 20% (giá trên nút đã giảm) và **chợ đen đêm** (quầy tím
+  phía tây trại, bấm T/nút khi lại gần) bán gói đan thượng phẩm, 4 loại ngọc,
+  5 trứng linh thú (VP), trang bị phẩm cao bí ẩn (VP); giá linh thạch tăng
+  theo map. Ban ngày chợ đóng, quầy + panel shop báo rõ còn bao lâu tới đêm.
+
+Tiến trình lưu theo acc trong save:
+
+- **Cảnh giới phụ** (🎮 Hoạt động → Cảnh giới phụ): Kiếm Ý/Đan Đạo/Trận Đạo
+  mỗi hệ 10 tầng, tăng exp bằng hoạt động liên quan (diệt quái/boss bằng
+  chiêu kiếm; luyện đan + dùng đan; đặt trận pháp) hoặc tiêu linh thạch lên
+  tầng ngay. Buff thật: Kiếm Ý +2% dame kiếm/tầng, Đan Đạo +5% hiệu quả
+  đan/tầng (hồi HP/linh khí + cơ hội luyện thêm viên), Trận Đạo +1% buff
+  trận Sát Phạt + 2s thời gian trận/tầng.
+- **Sưu tập Kiếm Phổ** (🎮 Hoạt động → Kiếm Phổ): 14 kiếm huyền thoại mở theo
+  cột mốc boss/bí cảnh/tháp/PvP/đột phá/cốt truyện/chuyển sinh/Lv500, mỗi
+  thanh mở +0,5% công kích. Chọn kiếm trưng bày, tab Động phủ hiện kiếm đã
+  trưng.
+- **Thử thách tuần** (🎮 Hoạt động → Tuần này): hạ boss không dùng đan trong
+  trận boss, leo tháp tầng 10, diệt 300 quái, hạ 5 boss; reset thứ Hai,
+  thưởng linh thạch + VP, nhận chống trùng, đủ 4 thử thách nhận danh hiệu
+  tuần **Tuần Vương Tiên Giới** đeo 7 ngày. Điểm tuần: quái +1, boss +20,
+  qua tầng tháp +2/tầng.
+
+Online (cần SQL gộp đợt 7 dưới đây):
+
+- **Bảng xếp hạng tuần** (tab Tuần này): đọc `profiles.weekly_points` +
+  `weekly_week` (game tự đồng bộ khi lưu). **Quà cuối tuần qua mailbox**:
+  sang tuần mới, mở game (hoặc mở tab Tuần này) hệ thống tự gửi 2 thư quà
+  theo hạng tuần trước (hạng 1: 500.000◆ + 200 VP; 2–3: 300.000◆ + 120 VP;
+  4–10: 150.000◆ + 60 VP; còn lại có điểm: 50.000◆ + 20 VP), chống gửi trùng
+  bằng cờ `weekly.mailFor` trong save + kiểm tra thư đã có theo tuần. Giới
+  hạn tin client: điểm tuần do client báo; người chơi khác đã đồng bộ sang
+  tuần mới thì điểm tuần trước của họ không còn trên `profiles` nên hạng
+  quà là tương đối, không chống gian lận.
+- **Tông môn kho chung** (🎮 Hoạt động → Tông môn): bảng `guild_vault` gắn
+  `guild_name` (tông môn vẫn local theo acc, ai cùng tên tông dùng chung
+  kho). Gửi trang bị (không gửi món đang mặc)/đan x5 vào kho trừ túi, insert
+  lỗi thì hoàn đồ ngay không mất; nhận ra bằng update điều kiện
+  `status='stored' -> 'taken'` chống hai người nhận trùng. Chưa chạy SQL:
+  game báo rõ cần chạy SQL gộp đợt 7 và không trừ đồ.
+- **Xem hồ sơ người chơi khác**: bấm tên ở bảng xếp hạng tuần/đấu trường,
+  nút 👤 Hồ sơ ở danh sách người chơi/bạn bè, bấm tên người gửi trong chat
+  (tab Chat · Bạn). Hiện cấp, rank, danh hiệu, linh thú + cấp, thú cưỡi,
+  điểm PvP, tông môn, điểm tuần từ `profiles`; game tự đồng bộ các cột mới
+  (`title`, `pet_name`, `pet_level`, `mount_name`, `guild_name`,
+  `weekly_points`, `weekly_week`) mỗi lần lưu. Thiếu cột/chưa đồng bộ hiện
+  “chưa đồng bộ”, không bịa.
+
+Hiệu năng: NPC 3–4/map, mưa linh thạch cap 20 hạt (Tiết kiệm 10), thân song
+long cap đoạn (Tiết kiệm ít hơn), đệ boss cap tổng quái 40, cinematic chiêu
+5 ngắn/bỏ qua được, không thêm widget luôn hiện mới, hotbar vẫn 1 hàng (thêm
+ô chiêu 5). Giữ nguyên chibi nguyên mẫu, trang bị ẩn hình, kiếm/cánh đen
+trắng, chat tổng góc trái dưới, max Lv3100 Tiên Giới Tông Môn Đại Lão, acc
+`baoo` linh thạch thường vô hạn (đổi VP bị chặn), admin Full nộ không đầy
+liên tục.
+
+Chưa test tay đợt 7: gameplay thật trên máy Nguyễn (FPS/CPU), 2 acc kho tông
+môn/hồ sơ/xếp hạng tuần, SQL chưa chạy trên Supabase thật. Phần tin client
+giữ nguyên như mục giới hạn bảo mật ở trên (save/số dư/điểm tuần do client
+báo).
+
+### SQL gộp đợt 7 (chạy một lần)
+
+Nguyễn chạy script này **một lần** trong Supabase Dashboard → SQL Editor
+(script idempotent, chạy lại không lỗi). Script gộp cả mailbox,
+announcements, market update, profiles admin update của các đợt trước nên
+chạy script này là đủ, không cần chạy lại các đoạn SQL cũ ở trên.
+
+```sql
+-- ============================================================================
+-- SQL GỘP ĐỢT 7 — Game Tu Tiên Giới 2D Pixel (bản online)
+-- Chạy MỘT LẦN trong Supabase Dashboard -> SQL Editor. Script idempotent:
+-- chạy lại nhiều lần không lỗi (if not exists + drop policy if exists).
+-- Gộp: mailbox + announcements + market update + profiles admin update +
+-- cột hồ sơ/điểm tuần trên profiles + bảng kho chung tông môn guild_vault.
+-- Không chứa mật khẩu/secret key.
+-- ============================================================================
+
+-- 1) Hộp thư tặng quà toàn server + quà xếp hạng tuần (mailbox) --------------
+create table if not exists public.mailbox (
+  id bigint generated always as identity primary key,
+  sender_id uuid,
+  sender_name text,
+  recipient_id uuid not null,
+  recipient_name text,
+  title text,
+  content text,
+  gift jsonb,
+  claimed boolean not null default false,
+  created_at timestamptz not null default now()
+);
+alter table public.mailbox enable row level security;
+drop policy if exists "mailbox read own" on public.mailbox;
+create policy "mailbox read own" on public.mailbox
+  for select using (auth.uid() = recipient_id or auth.uid() = sender_id);
+drop policy if exists "mailbox send" on public.mailbox;
+create policy "mailbox send" on public.mailbox
+  for insert with check (auth.uid() = sender_id);
+drop policy if exists "mailbox claim own" on public.mailbox;
+create policy "mailbox claim own" on public.mailbox
+  for update using (auth.uid() = recipient_id) with check (auth.uid() = recipient_id);
+grant select, insert, update on public.mailbox to authenticated;
+
+-- 2) Thông báo admin toàn server (announcements) -----------------------------
+create table if not exists public.announcements (
+  id bigint generated always as identity primary key,
+  content text not null check (char_length(content) <= 500),
+  created_by text not null,
+  created_at timestamptz not null default now()
+);
+alter table public.announcements enable row level security;
+drop policy if exists "announcements read all" on public.announcements;
+create policy "announcements read all" on public.announcements
+  for select using (true);
+drop policy if exists "announcements admin insert" on public.announcements;
+create policy "announcements admin insert" on public.announcements
+  for insert with check (exists (
+    select 1 from public.profiles p
+    where p.id = auth.uid() and p.is_admin
+  ));
+grant select on public.announcements to anon, authenticated;
+grant insert on public.announcements to authenticated;
+
+-- 3) Chợ giao dịch: hủy món của mình + người mua chốt món -------------------
+drop policy if exists "market update own" on public.market_listings;
+create policy "market update own" on public.market_listings
+  for update using (auth.uid() = seller_id) with check (auth.uid() = seller_id);
+drop policy if exists "market buy claim" on public.market_listings;
+create policy "market buy claim" on public.market_listings
+  for update using (status = 'active') with check (status in ('sold', 'cancelled'));
+
+-- 4) Admin sửa hồ sơ acc khác (ban/gỡ ban, gift linh thạch/VP) -------------
+drop policy if exists "profiles admin update" on public.profiles;
+create policy "profiles admin update" on public.profiles
+  for update using (exists (
+    select 1 from public.profiles p
+    where p.id = auth.uid() and p.is_admin
+  )) with check (true);
+
+-- 5) Cột hồ sơ người chơi + điểm tuần trên profiles (đợt 7) -----------------
+-- Game tự đồng bộ các cột này mỗi lần lưu: danh hiệu, linh thú, thú cưỡi,
+-- tông môn, điểm tuần + tuần (thứ Hai YYYY-MM-DD). Thiếu cột thì hồ sơ
+-- hiện "chưa đồng bộ" và xếp hạng tuần chưa chạy.
+alter table public.profiles add column if not exists title text;
+alter table public.profiles add column if not exists pet_name text;
+alter table public.profiles add column if not exists pet_level integer not null default 0;
+alter table public.profiles add column if not exists mount_name text;
+alter table public.profiles add column if not exists guild_name text;
+alter table public.profiles add column if not exists weekly_points integer not null default 0;
+alter table public.profiles add column if not exists weekly_week text;
+alter table public.profiles add column if not exists updated_at timestamptz not null default now();
+
+-- 6) Kho chung tông môn (guild_vault) ---------------------------------------
+-- Tông môn bản online vẫn local theo acc; kho chung gắn theo guild_name
+-- (tên tông). Ai cùng tên tông thì dùng chung kho — giới hạn tin client
+-- của game bạn bè. Nhận đồ chống trùng bằng update điều kiện
+-- status='stored' -> 'taken' trong game.
+create table if not exists public.guild_vault (
+  id bigint generated always as identity primary key,
+  guild_name text not null,
+  owner_id uuid,
+  owner_name text,
+  item jsonb not null,
+  status text not null default 'stored',
+  taken_by uuid,
+  taken_at timestamptz,
+  created_at timestamptz not null default now()
+);
+create index if not exists guild_vault_guild_status_idx
+  on public.guild_vault (guild_name, status, created_at desc);
+alter table public.guild_vault enable row level security;
+drop policy if exists "guild vault read" on public.guild_vault;
+create policy "guild vault read" on public.guild_vault
+  for select using (auth.role() = 'authenticated');
+drop policy if exists "guild vault deposit" on public.guild_vault;
+create policy "guild vault deposit" on public.guild_vault
+  for insert with check (auth.uid() = owner_id);
+drop policy if exists "guild vault withdraw" on public.guild_vault;
+create policy "guild vault withdraw" on public.guild_vault
+  for update using (auth.role() = 'authenticated')
+  with check (status in ('stored', 'taken'));
+grant select, insert, update on public.guild_vault to authenticated;
+
+-- 7) Quyền sequence cho các bảng identity ở trên -----------------------------
+grant usage, select on all sequences in schema public to authenticated;
+```
