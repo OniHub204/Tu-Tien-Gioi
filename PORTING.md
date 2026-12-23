@@ -520,3 +520,31 @@ grant usage, select on all sequences in schema public to authenticated;
   đen-trắng-tím làm chuẩn màu đăng nhập/theme/bảng cửa sổ/nút HUD; không đổi
   gameplay/icon kiếm/acc/admin/chat/hotbar.
 - Không có SQL mới. Nguyễn chỉ cần Ctrl+F5 một lần.
+
+## Vòng xoáy âm dương đen-trắng (2026-12-23, bundle 34ad6acb2844)
+
+- Nguyễn gửi ảnh mẫu vòng xoáy đen-trắng thái cực và yêu cầu đổi vòng xoáy
+  đột phá + các chiêu thức đang có màu thành mẫu đó. Triển khai vẽ canvas
+  thuần (không thêm ảnh nặng): đĩa xoáy ngang nhiều lớp đen/trắng cuộn ngược
+  chiều, lõi đen tuyền viền trắng, đá/mảnh vỡ bay quanh (cap 6 ở Tiết kiệm /
+  9 Nhẹ / 14 thường, vòng xoáy 6/8/11 lớp), cột sáng trắng nối xuống vòng
+  bát quái thái cực dưới chân (8 quẻ + thái cực xoay).
+- Áp dụng: đột phá G + tự động đột phá AFK + Đại Khai Minh Giới J + Thiên
+  Giới Khai Nhãn 4 + cinematic Vạn Kiếm Quy Tông 3 (bão thiên kiếp chung);
+  phi thăng chuyển sinh có vòng xoáy CSS đen-trắng trên đầu + cột sáng trắng.
+- Chiêu thức hết màu: chiêu 2 Lôi Long Môn (rồng/nổ/sét tím-xanh-vàng ->
+  đen-trắng), chiêu 3 hào bát quái vàng -> trắng/đen + xích trắng/đen, combo
+  1→2→3 vàng -> trắng/đen, trận pháp B (đỏ/xanh/tím -> bát quái thái cực
+  đen-trắng, dấu tâm phân biệt Sát Phạt/Hồi Xuân/Trói), hợp thể V (màu linh
+  thú -> trắng/đen, sừng đen, cánh hắc bạch giữ nguyên), ngự kiếm F + đánh
+  thường + chiêu 1/5/J giữ kiếm âm dương, skin vệt kiếm/hào quang/cường hóa/
+  hào quang cảnh giới/thiền/tàn ảnh khinh công -> thang đen-trắng. Mọi hạt
+  hiệu ứng vẽ sang xám đen-trắng theo độ sáng (cache màu). Chiêu 4 chỉ còn
+  tròng mắt đỏ là điểm nhấn nhỏ; sét/DIỆT SÁT/phủ màn hình đã đen-trắng.
+- Giữ nguyên tên chiêu/cơ chế/dame/hồi chiêu, chibi nguyên mẫu, trang bị ẩn
+  hình, icon kiếm SVG, banner/tên VÔ CỰC TIÊN TÔNG, chat tổng góc trái dưới,
+  HUD gọn. Màu thế giới/map/quái/vòng cảnh báo boss/chữ dame giữ nguyên để
+  đọc gameplay. Không SQL mới, không đổi Supabase.
+- Nguyễn Ctrl+F5 một lần, test: đột phá G (hoặc AFK tự đột phá), chiêu
+  1-2-3-4-5, J, combo 1→2→3, trận B, hợp thể V, ngự kiếm F. FPS máy thật
+  của Nguyễn chưa đo được từ môi trường build; máy yếu chọn Tiết kiệm + 30 FPS.
