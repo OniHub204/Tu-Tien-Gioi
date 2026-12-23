@@ -2,7 +2,7 @@
 // (hash nội dung) + ghi loader bền vào index.html.
 // Tên file theo version tránh cache trình duyệt trộn phần cũ/mới gây lỗi atob.
 // Chạy: node pack.mjs   (sau bun build.mjs)
-import { readFileSync, writeFileSync, readdirSync, unlinkSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, readdirSync, unlinkSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
@@ -10,6 +10,12 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const appJs = readFileSync(join(here, "assets", "app.js"));
+// Banner phải có trong assets/ trước khi đóng gói (build.mjs sinh từ WebP nén)
+const bannerPath = join(here, "assets", "vo-cuc-tien-tong-banner.svg");
+if (!existsSync(bannerPath) || !readFileSync(bannerPath, "utf8").includes("data:image/webp;base64,")) {
+  console.error("Thiếu assets/vo-cuc-tien-tong-banner.svg — chạy bun build.mjs trước");
+  process.exit(1);
+}
 const gz = gzipSync(appJs, { level: 9 });
 const b64 = gz.toString("base64");
 const sha256 = createHash("sha256").update(gz).digest("hex");
@@ -58,6 +64,7 @@ try{
   const code=await new Response(stream).text();
   const s=document.createElement("script");s.textContent=code;document.body.appendChild(s);
 }catch(e){
+  document.getElementById("boot-splash")?.remove();
   document.getElementById("root").innerHTML="<p style='color:#fff;font-family:system-ui;padding:24px'>Không tải được game: "+e.message+"<br><br><button onclick='location.reload(true)' style='padding:10px 18px;border-radius:10px;border:0;background:#f5c542;font-weight:700;cursor:pointer'>Tải lại game</button> <span style='opacity:.7'>(hoặc nhấn Ctrl+F5)</span></p>";
 }})();
 </script>`;
@@ -66,10 +73,11 @@ let index = readFileSync(join(here, "index.html"), "utf8");
 // Cache-bust css/config theo cùng version
 index = index
   .replace(/\.\/assets\/app\.css(\?v=[0-9a-f]+)?/, `./assets/app.css?v=${version}`)
-  .replace(/\.\/config\.js(\?v=[0-9a-f]+)?/, `./config.js?v=${version}`);
+  .replace(/\.\/config\.js(\?v=[0-9a-f]+)?/, `./config.js?v=${version}`)
+  .replace(/\.\/assets\/vo-cuc-tien-tong-banner\.svg(\?v=[0-9a-f]+)?/g, `./assets/vo-cuc-tien-tong-banner.svg?v=${version}`);
 // Thay loader cũ (script chứa atob/parts) bằng loader mới
 const loaderRe = /<script>\s*\(async\(\)=>\{[\s\S]*?<\/script>/;
 if (!loaderRe.test(index)) { console.error("Không tìm thấy loader cũ trong index.html"); process.exit(1); }
 index = index.replace(loaderRe, loader);
 writeFileSync(join(here, "index.html"), index);
-console.log(`version=${version} parts=${parts.length} b64=${b64.length} gz=${gz.length} sha256=${sha256}`);
+console.log(`version=${version} parts=${parts.length} b64=${b64.length} gz=${gz.length} sha256=${sha256} bannerSvg=${readFileSync(bannerPath).length}`);

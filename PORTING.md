@@ -498,3 +498,25 @@ grant usage, select on all sequences in schema public to authenticated;
   một lần để lấy bundle mới (loader tự kiểm checksum, lỗi cache sẽ báo rõ).
   FPS trên máy thật chưa đo được từ môi trường build; máy yếu vẫn nên chọn
   Cài đặt → Hiệu năng: Tiết kiệm + giới hạn 30 FPS nếu thấy lag.
+
+## Banner + tên mới VÔ CỰC TIÊN TÔNG (2026-12-23)
+
+- Nguyễn chốt tên game **VÔ CỰC TIÊN TÔNG** + banner pixel đen-trắng-tím
+  (kiếm khách, tông môn trên mây, rồng đen trắng, thái cực). Tên mới áp ở
+  tiêu đề trang, màn chờ/đăng nhập, HUD, bản đồ, lịch sự kiện, hướng dẫn,
+  danh hiệu/cốt truyện, thư chào mừng. Link/repo/slug cũ
+  (`onihub204.github.io/Tu-Tien-Gioi/`, repo `OniHub204/Tu-Tien-Gioi`) giữ
+  nguyên để không mất dữ liệu acc.
+- Banner gốc 1156x662 PNG ~1,6MB nén **WebP q82 còn ~168KB** tại
+  `src/assets/vo-cuc-tien-tong-banner.webp`. GitHub connector chỉ đẩy file
+  text UTF-8 nên `bun build.mjs` bọc WebP vào
+  `assets/vo-cuc-tien-tong-banner.svg` (~224KB text) — trình duyệt tải/hiện
+  như ảnh thường. `node pack.mjs` kiểm tra banner tồn tại + cache-bust
+  `?v=<version>` cho banner/css/config. Đẩy banner + bundle parts +
+  app.css + PORTING.md trước, `index.html` sau cùng.
+- Màn chờ tĩnh trong `index.html` hiện banner ngay khi tải bundle; màn đăng
+  nhập banner nguyên vẹn một cột `object-contain` (không méo/cắt chữ), form
+  cột riêng không che chữ trên banner, nút **Vào Game** rõ. Tông
+  đen-trắng-tím làm chuẩn màu đăng nhập/theme/bảng cửa sổ/nút HUD; không đổi
+  gameplay/icon kiếm/acc/admin/chat/hotbar.
+- Không có SQL mới. Nguyễn chỉ cần Ctrl+F5 một lần.
