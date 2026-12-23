@@ -471,3 +471,30 @@ grant select, insert, update on public.guild_vault to authenticated;
 -- 7) Quyền sequence cho các bảng identity ở trên -----------------------------
 grant usage, select on all sequences in schema public to authenticated;
 ```
+
+## Đợt polish icon + đồ họa (2026-12-23, bundle 8eb9d110465c)
+
+- Toàn bộ icon UI chính thay bằng icon SVG vẽ gốc phong cách kiếm tiên hiệp
+  đen-trắng âm dương (kiếm đen viền bạc, ngọc thái cực, tua kiếm): hotbar
+  chiêu 1-5/J/4/Space/F/R/Q/K/E, HUD, nút nhân vật/túi đồ/Gamepass/Hoạt
+  động/chụp ảnh/admin/cài đặt/đăng xuất, tiêu đề bảng, tab Hoạt động, phím
+  tắt, chat tổng, bản đồ, vật phẩm/đan/trang bị/ngọc/skin/hào quang/linh
+  thú/thú cưỡi/danh hiệu/thành tựu/Kiếm Phổ, minimap (đèn lồng thương nhân,
+  dấu boss kiếm chéo), cổng khóa (ổ khóa vẽ tay), trang bị rơi (kiếm vẽ
+  tay). Không còn emoji hệ thống ở UI chính; chữ thông báo/log giữ nguyên
+  nội dung, bỏ emoji. Ký tự ◆ (linh thạch), ∞, ✓/✕ và chữ Phúc trên rương
+  là ký tự chữ/currency, không phải emoji.
+- Đồ họa: nền 5 map bake thêm chi tiết vào cache (vệt sáng, hoa/đá/sparkle,
+  vết nứt dung nham Hỏa Diệm, vòng rune U Minh, mây Thiên Giới, viền vàng
+  đường đá) không tốn FPS mỗi frame; aura cảnh giới/skin/ngự kiếm dùng glow
+  sprite cache thay gradient mỗi frame, thêm hạt linh khí bay quanh người,
+  vòng linh khí hai chiều dưới chân, bụi chân khi chạy, trần tàn ảnh khinh
+  công. UI đồng bộ đen-trắng + vàng (hotbar, chat, bảng cửa sổ, scrollbar).
+- Cảm giác chơi: phóng kiếm nhạy hơn (hồi 0,28s, kiếm bay nhanh hơn, tầm
+  giữ nguyên), acc mới khởi đầu dễ thở hơn (5 Hồi Xuân, 2 Tụ Khí, 1 Phá
+  Cảnh). Chibi nguyên mẫu giữ nguyên, trang bị ẩn hình, không đổi điều
+  khiển/acc/admin/chat/hotbar/HUD gọn.
+- Không có SQL mới, không tính năng cần bảng mới. Nguyễn chỉ cần Ctrl+F5
+  một lần để lấy bundle mới (loader tự kiểm checksum, lỗi cache sẽ báo rõ).
+  FPS trên máy thật chưa đo được từ môi trường build; máy yếu vẫn nên chọn
+  Cài đặt → Hiệu năng: Tiết kiệm + giới hạn 30 FPS nếu thấy lag.
