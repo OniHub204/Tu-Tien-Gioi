@@ -1902,3 +1902,17 @@ from pg_policies
 where schemaname = 'public' and tablename = 'chat_messages'
 order by policyname;
 ```
+
+## Nhạc theme VÔ CỰC TIÊN TÔNG (2026-12-23)
+
+Nguyễn gửi theme WAV 120s/11MB. Bản online nén Opus 64kbps
+(`assets/vo-cuc-tien-tong-theme.ogg.txt`, giải mã ~1,28MB) + MP3 96kbps dự
+phòng (`assets/vo-cuc-tien-tong-theme.mp3.txt`, ~1,40MB), crossfade 3s
+đầu-cuối nên loop 117s mượt, bọc base64 trong `.txt` để đẩy qua GitHub
+connector (chỉ nhận text). Client chỉ tải lười sau tương tác đầu tiên
+(click/phím/chạm) ở màn đăng nhập + trong game, fade-in, loop; theme đang
+phát thì nhạc ngũ cung từng map nhường, theme tắt/lỗi mới chạy dự phòng.
+Cài đặt → Nhạc nền: bật/tắt + âm lượng riêng, nhớ lựa chọn localStorage
+(`tu-tien-music-on`, `tu-tien-music-volume`); nút Nhạc theme ở màn đăng
+nhập. Chế độ Tiết kiệm không tự tải nhạc, người chơi tự bật trong Cài đặt
+mới tải. Tab ẩn tự tạm dừng. Không SQL mới.
