@@ -548,3 +548,32 @@ grant usage, select on all sequences in schema public to authenticated;
 - Nguyễn Ctrl+F5 một lần, test: đột phá G (hoặc AFK tự đột phá), chiêu
   1-2-3-4-5, J, combo 1→2→3, trận B, hợp thể V, ngự kiếm F. FPS máy thật
   của Nguyễn chưa đo được từ môi trường build; máy yếu chọn Tiết kiệm + 30 FPS.
+
+## Đặt lại mật khẩu / Quên mật khẩu (2026-12-23, bundle 2b8e2f3dc59e)
+
+- Supabase Auth Site URL = `https://tutiengioi.vercel.app`, redirect URLs
+  gồm `https://tutiengioi.vercel.app/**` và
+  `https://onihub204.github.io/Tu-Tien-Gioi/**`.
+- Mở game từ link recovery trong Gmail (hash `type=recovery`): game bắt
+  tham số hash ngay khi tải (trước khi supabase-js xóa hash), **không** tự
+  vào game bằng session recovery, hiện form **Đặt mật khẩu mới** (mật khẩu
+  mới ≥6 ký tự + xác nhận + nút Lưu mật khẩu mới) ngay màn đầu. Lưu dùng
+  session từ `detectSessionInUrl: true`, chưa có thì tự parse token trong
+  hash + `setSession` dự phòng, rồi `auth.updateUser({password})`. Thành
+  công: xóa hash khỏi URL, đăng xuất session recovery, về Đăng nhập →
+  Email điền sẵn email + thông báo thành công. Link hết hạn/đã dùng
+  (`otp_expired`): báo tiếng Việt + hướng dẫn xin link mới, kèm ô email +
+  nút gửi link mới ngay trong form.
+- Nút **Quên mật khẩu?** ở Đăng nhập → Email (dùng email đang nhập):
+  `resetPasswordForEmail(email, {redirectTo: 'https://tutiengioi.vercel.app/'})`,
+  báo kiểm tra Gmail/Spam, link hạn 60 phút, khóa nút 30 giây sau khi gửi
+  (10 giây nếu lỗi) chống bấm spam.
+- Lỗi Auth dịch tiếng Việt: `User already registered` (kể cả trường hợp
+  Supabase trả user `identities` rỗng) → “Email này đã có tài khoản rồi.
+  Hãy chuyển sang Đăng nhập → Email, hoặc bấm Quên mật khẩu nếu không nhớ
+  mật khẩu.” + tự chuyển tab Đăng nhập Email điền sẵn email; thêm dịch
+  Invalid login credentials / Email not confirmed / rate limit / mật khẩu
+  yếu / trùng mật khẩu cũ / link hết hạn.
+- Không SQL mới, không đổi cơ chế acc/dữ liệu. Nguyễn Ctrl+F5 một lần rồi
+  bấm link recovery **mới nhất** trong Gmail, hoặc dùng Quên mật khẩu
+  trong game để xin link mới.
