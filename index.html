@@ -4,18 +4,39 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#07050f" />
     <link rel="icon" href="data:," />
-    <title>Game Tu Tiên Giới 2D Pixel — Online</title>
-    <meta name="description" content="Game nhập vai tu tiên 2D pixel: di chuyển, đánh yêu thú, tu luyện, đột phá tới Tiên Giới Tông Môn Đại Lão Lv3100. Chơi trên PC bằng WASD + chuột." />
-    <link rel="stylesheet" href="./assets/app.css?v=8eb9d110465c" />
+    <title>VÔ CỰC TIÊN TÔNG — Online</title>
+    <meta name="description" content="VÔ CỰC TIÊN TÔNG — game nhập vai tu tiên 2D pixel đen-trắng-tím: kiếm khách ngự kiếm, tông môn trên mây, rồng đen trắng Hắc Bạch Long, tu luyện 3100 cấp tới Tiên Giới Tông Môn Đại Lão. Chơi trên PC bằng WASD + chuột." />
+    <meta property="og:title" content="VÔ CỰC TIÊN TÔNG — Online" />
+    <meta property="og:description" content="Kiếm khách · tông môn trên mây · rồng đen trắng · tu luyện 3100 cấp. Vào game ngay trên trình duyệt." />
+    <meta property="og:image" content="https://onihub204.github.io/Tu-Tien-Gioi/assets/vo-cuc-tien-tong-banner.svg" />
+    <link rel="preload" as="image" href="./assets/vo-cuc-tien-tong-banner.svg?v=390bceb517bd" />
+    <link rel="stylesheet" href="./assets/app.css?v=390bceb517bd" />
+    <style>
+      html,body{margin:0;background:#07050f;color:#f4f1ff;font-family:system-ui,sans-serif}
+      #boot-splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:18px;box-sizing:border-box;background:radial-gradient(ellipse at 50% 0%,rgba(124,58,237,.30),transparent 55%),linear-gradient(180deg,#0d0721,#05030d 72%)}
+      #boot-splash img{width:min(1120px,96vw);max-height:78dvh;object-fit:contain;border:1px solid rgba(167,139,250,.42);border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.7),0 0 55px rgba(124,58,237,.30)}
+      #boot-splash .boot-bar{width:min(420px,82vw);height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+      #boot-splash .boot-bar span{display:block;height:100%;width:42%;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#ede9fe);animation:bootSlide 1.15s ease-in-out infinite alternate}
+      #boot-splash p{margin:0;font-weight:800;letter-spacing:.04em;color:#d6c9ff}
+      @keyframes bootSlide{from{transform:translateX(-55%)}to{transform:translateX(195%)}}
+      @media (prefers-reduced-motion:reduce){#boot-splash .boot-bar span{animation:none;width:100%}}
+    </style>
   </head>
   <body>
+    <div id="boot-splash" role="status" aria-label="Đang tải VÔ CỰC TIÊN TÔNG">
+      <img src="./assets/vo-cuc-tien-tong-banner.svg?v=390bceb517bd" alt="VÔ CỰC TIÊN TÔNG — kiếm khách đen trắng, tông môn trên mây, rồng đen trắng và thái cực" width="1156" height="662" fetchpriority="high" />
+      <div class="boot-bar" aria-hidden="true"><span></span></div>
+      <p>Đang mở cổng Vô Cực Tiên Tông…</p>
+    </div>
     <div id="root"></div>
-    <noscript>Game cần JavaScript để chạy nhé đạo hữu.</noscript>
+    <noscript>VÔ CỰC TIÊN TÔNG cần JavaScript để chạy nhé đạo hữu.</noscript>
+    <script>window.VC_BANNER_URL="./assets/vo-cuc-tien-tong-banner.svg?v=390bceb517bd";</script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="./config.js?v=8eb9d110465c"></script>
+    <script src="./config.js?v=390bceb517bd"></script>
     <script>
-(async()=>{const V="8eb9d110465c",LENS=[80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,65184],SHA="8eb9d110465c4929fccf53d65c133ad1e3a7c96b8ed8e5c95b2bd1af8481a448";
+(async()=>{const V="390bceb517bd",LENS=[80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,80000,64404],SHA="390bceb517bd68c412f08b73dadf8aa26d30875ef9a898b665daa2bb4b9132fe";
 const fail=(m)=>{throw new Error(m)};
 async function getPart(i){
   const url="./assets/app."+V+".part"+i+".txt?v="+V;
@@ -46,6 +67,7 @@ try{
   const code=await new Response(stream).text();
   const s=document.createElement("script");s.textContent=code;document.body.appendChild(s);
 }catch(e){
+  document.getElementById("boot-splash")?.remove();
   document.getElementById("root").innerHTML="<p style='color:#fff;font-family:system-ui;padding:24px'>Không tải được game: "+e.message+"<br><br><button onclick='location.reload(true)' style='padding:10px 18px;border-radius:10px;border:0;background:#f5c542;font-weight:700;cursor:pointer'>Tải lại game</button> <span style='opacity:.7'>(hoặc nhấn Ctrl+F5)</span></p>";
 }})();
 </script>
