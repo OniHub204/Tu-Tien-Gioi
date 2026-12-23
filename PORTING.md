@@ -102,8 +102,8 @@ thao tác vẫn thật với acc của mình (trừ ghi chú):
   máy admin), báo cáo lỗi (admin xem cùng máy), dame/claim boss thế giới
   (máu boss chung chưa trừ thật vì RLS world_boss chỉ cho đọc).
 - **Chưa làm được, game báo rõ và không trừ đồ**: tặng quà/gamepass cho acc
-  khác (chưa có bảng thư), xóa acc / reset toàn bộ acc từ trong game (cần
-  service_role — làm tay trong Supabase Dashboard), mã 2FA trong game
+  khác (chưa có bảng thư), xóa acc từ trong game (cần service_role — làm tay trong Supabase Dashboard);
+  reset toàn bộ acc thường dùng RPC admin SQL G ở cuối file, mã 2FA trong game
   (Supabase Auth quản lý bảo mật; bật MFA trong Dashboard nếu muốn).
 
 Giới hạn bảo mật cần biết: bản online **tin client** về số dư/tiến trình
@@ -2530,3 +2530,18 @@ order by proname;
   gộp transaction_history + mailbox + market_listings + code redemptions:
   chạy `sql/dot8-f-admin-transactions.sql`. Chưa chạy SQL F thì admin vẫn
   xem được transaction_history trực tiếp (RLS is_admin), game báo rõ.
+
+## SQL G — Reset toàn bộ acc thường từ bảng admin
+- Bảng admin → **Reset toàn bộ acc thường về Lv1** → gõ `RESET`.
+- RPC `admin_reset_all_accounts(p_confirm, p_idempotency_key)` security
+  definer, chỉ `profiles.is_admin`; acc thường bị chặn phía server.
+- Trước reset tự snapshot `profiles/game_saves/market_listings/mailbox`
+  vào `reset_snapshot_<YYYYMMDDHH24MISS>_<6 ký tự>_*`, khóa khỏi API.
+- Acc thường về save mới Lv1 + hồ sơ Lv1; thư quà chưa nhận và món chợ
+  đang treo bị hủy để không khôi phục tiến trình cũ. Acc admin giữ nguyên.
+  Lịch sử giao dịch/code đã nhập giữ làm audit/chống nhập lại.
+- Chống gọi trùng: client tạo idempotency key khi mở hộp xác nhận, retry
+  cùng key trả kết quả cũ; `admin_reset_runs` + advisory lock phía server.
+  Ghi `admin_logs` action `reset_all_accounts`.
+- Chạy `sql/dot8-g-admin-reset.sql` trong Supabase SQL Editor. Chưa chạy
+  SQL G thì game báo rõ cần chạy SQL, không đụng dữ liệu.
