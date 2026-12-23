@@ -7,6 +7,49 @@
 begin;
 create extension if not exists pgcrypto;
 
+-- Sua drift DB that: profiles KHONG co cot role/email. Quyen admin nam o
+-- profiles.is_admin (+ is_banned). Dinh nghia lai 2 ham nay TRUOC moi policy
+-- dung is_admin() de ghi de ban cu tham chieu cot role khong ton tai neu co tren DB.
+alter table public.profiles
+  add column if not exists is_admin boolean not null default false,
+  add column if not exists is_banned boolean not null default false,
+  add column if not exists account_type text not null default 'buyer',
+  add column if not exists phone text,
+  add column if not exists address text;
+create or replace function public.is_admin()
+returns boolean language sql stable security definer set search_path = public as $$
+  select coalesce((select p.is_admin and not p.is_banned
+                   from public.profiles p where p.id = auth.uid()), false);
+$$;
+revoke all on function public.is_admin() from public;
+grant execute on function public.is_admin() to anon, authenticated;
+create or replace function public.handle_new_user()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  begin
+    insert into public.profiles(id, username, display_name, account_type)
+    values (new.id, nullif(new.raw_user_meta_data->>'username',''),
+      nullif(new.raw_user_meta_data->>'display_name',''),
+      case when new.raw_user_meta_data->>'account_type'='seller'
+           then 'seller' else 'buyer' end)
+    on conflict (id) do nothing;
+  exception when unique_violation then
+    insert into public.profiles(id, display_name, account_type)
+    values (new.id, nullif(new.raw_user_meta_data->>'display_name',''),
+      case when new.raw_user_meta_data->>'account_type'='seller'
+           then 'seller' else 'buyer' end)
+    on conflict (id) do nothing;
+  end;
+  insert into public.wallets(user_id) values (new.id)
+  on conflict (user_id) do nothing;
+  return new;
+end $$;
+revoke all on function public.handle_new_user() from public, anon, authenticated;
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_user();
+
 -- Ledger phien ban migration: tu 008 tro di co moc kiem chung trong DB.
 -- Cac dong 001-007 chi ghi nhan khi 008 chay tren DB da di dung thu tu tren;
 -- nguoi trien khai phai doi chieu marker fix_00x_ok truoc khi chay 008.
