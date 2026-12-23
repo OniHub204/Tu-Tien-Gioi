@@ -74,7 +74,7 @@ bè; muốn chặt hơn cần RPC/Edge Function kiểm tra giao dịch phía ser
 
 | Tính năng | Bảng / cơ chế |
 |---|---|
-| Đăng ký / đăng nhập / phiên / đổi mật khẩu | Supabase Auth **email + mật khẩu** (tên ID + tên hiển thị giữ trong `profiles.username/display_name`; đăng nhập bằng email, chưa hỗ trợ đăng nhập bằng tên ID) |
+| Đăng ký / đăng nhập / phiên / đổi mật khẩu | Supabase Auth **email + mật khẩu** (tên ID + tên hiển thị giữ trong `profiles.username/display_name`; đăng nhập bằng **tên ID** (RPC `email_for_username`, cần SQL đăng nhập bằng Tên ID ở cuối file) hoặc email) |
 | Lưu/đọc tiến trình | `game_saves.save_data` theo `user_id` (tự lưu như bản Muse) |
 | Hồ sơ công khai | `profiles`: `level`, `rank_name`, `linh_thach`, `linh_thach_vp`, `pvp_points` đồng bộ mỗi lần lưu |
 | Bảng xếp hạng / đối thủ PvP / tháp | Đọc `profiles` (chỉ số đối thủ suy từ level; thắng/thua + tầng tháp của người khác chưa có cột nên hiện 0) |
@@ -577,3 +577,43 @@ grant usage, select on all sequences in schema public to authenticated;
 - Không SQL mới, không đổi cơ chế acc/dữ liệu. Nguyễn Ctrl+F5 một lần rồi
   bấm link recovery **mới nhất** trong Gmail, hoặc dùng Quên mật khẩu
   trong game để xin link mới.
+
+## Đăng nhập bằng Tên ID (2026-12-23)
+
+Nguyễn chốt đăng nhập bằng **Tên ID** (vd `admin`) + mật khẩu, không bắt nhớ
+email. Client: tab Đăng nhập → **Tên ID** là mặc định (bỏ chữ "online chưa
+hỗ trợ"), gọi RPC `email_for_username` lấy email của đúng acc rồi
+`signInWithPassword`; sai ID/mật khẩu báo chung chung "Tên ID hoặc mật khẩu
+chưa đúng", không hiện email. Đăng nhập Email vẫn giữ; đăng ký mới tạo
+`profiles.username` như cũ nên đăng nhập ID được ngay.
+
+### SQL đăng nhập bằng Tên ID (chạy một lần)
+
+Chạy **một lần** trong Supabase Dashboard → SQL Editor (idempotent, chạy lại
+không lỗi). Chưa chạy SQL này thì đăng nhập Tên ID online chưa hoạt động
+(game báo rõ, đăng nhập Email vẫn dùng được):
+
+```sql
+create or replace function public.email_for_username(p_username text)
+returns text
+language sql
+security definer
+set search_path = public, auth
+stable
+as $$
+  select u.email
+  from public.profiles p
+  join auth.users u on u.id = p.id
+  where lower(p.username) = lower(btrim(p_username))
+  limit 1;
+$$;
+
+revoke all on function public.email_for_username(text) from public;
+grant execute on function public.email_for_username(text) to anon, authenticated;
+```
+
+Lưu ý: RPC chỉ trả email khi tên ID khớp (không phân biệt hoa/thường),
+không mở bảng `auth.users`, không thêm cột email public vào `profiles`.
+Đánh đổi đã biết: ai biết đúng tên ID có thể tra ra email gắn với ID đó qua
+RPC này — chấp nhận cho game bạn bè để đăng nhập bằng ID tiện như Nguyễn yêu
+cầu; mật khẩu vẫn do Supabase Auth kiểm tra.

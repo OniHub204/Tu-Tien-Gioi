@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="VÔ CỰC TIÊN TÔNG">
+  <title>VÔ CỰC TIÊN TÔNG</title>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0d0721"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#8b5cf6" stroke-width="3"/>
+  <!-- Kiếm đen-trắng chéo: lưỡi trắng viền bạc, nửa đen âm dương -->
+  <path d="M46 6 L50 10 L30 34 L24 28 Z" fill="#f8fafc"/>
+  <path d="M46 6 L30 34 L27 31 L44 9 Z" fill="#111827"/>
+  <path d="M22 30 L34 42 L30 46 L18 34 Z" fill="#c4b5fd"/>
+  <path d="M20 36 L12 44 L16 48 L24 40 Z" fill="#1f2937" stroke="#e5e7eb" stroke-width="2"/>
+  <!-- Ngọc thái cực ở đốc kiếm -->
+  <circle cx="40" cy="40" r="13" fill="#f8fafc" stroke="#c4b5fd" stroke-width="2.5"/>
+  <path d="M40 27 a13 13 0 0 1 0 26 a6.5 6.5 0 0 1 0-13 a6.5 6.5 0 0 0 0-13 Z" fill="#111827"/>
+  <circle cx="40" cy="33.5" r="2.6" fill="#111827"/>
+  <circle cx="40" cy="46.5" r="2.6" fill="#f8fafc"/>
+</svg>
