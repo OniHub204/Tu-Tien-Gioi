@@ -2521,3 +2521,12 @@ where pronamespace = 'public'::regnamespace
 order by proname;
 
 ```
+
+## SQL F — Bảng giao dịch toàn server cho admin + đồng bộ code local cũ
+- Admin mở bảng admin: code tạo local cũ tự đồng bộ lên server qua
+  admin_create_game_code; tạo code mới nhập mọi máy ngay (SQL E).
+- Bảng giao dịch toàn server trong admin: tìm acc/loại/mã, lọc loại +
+  thời gian, phân trang 20/trang. RPC admin_list_transactions (chỉ admin)
+  gộp transaction_history + mailbox + market_listings + code redemptions:
+  chạy `sql/dot8-f-admin-transactions.sql`. Chưa chạy SQL F thì admin vẫn
+  xem được transaction_history trực tiếp (RLS is_admin), game báo rõ.
